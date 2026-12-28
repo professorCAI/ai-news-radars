@@ -1,0 +1,38 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: ai-news-radar
+  datasource:
+    url: jdbc:mysql://localhost:3306/ai_news_radar?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=utf8&allowPublicKeyRetrieval=true
+    username: ${DB_USERNAME:root}   # 默认 root，可用环境变量 DB_USERNAME 改
+    password: ${DB_PASSWORD:}       # 必填：环境变量 DB_PASSWORD = 你的 MySQL 密码（不写进仓库）
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update          # 首次启动自动建表；正式环境建议改 validate
+    show-sql: true
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+    database-platform: org.hibernate.dialect.MySQLDialect
+
+# 自定义配置
+app:
+  jwt:
+    # HS256 密钥：长度至少 32 个字符，部署前请换成自己的随机串（不要提交到公开仓库）
+    secret: "ai-news-radar-course-design-jwt-secret-please-change-me"
+    expire-hours: 24
+  admin:
+    # 后端首次启动时自动创建的管理员账号（存在则跳过）
+    username: admin
+    password: admin123
+
+# 抓取相关
+app-proxy:
+  host: 127.0.0.1   # 代理地址（source.use_proxy=1 的源才会用，比如 GitHub）
+  port: 7890        # 改成你梯子的端口（Clash 常见 7890 / v2rayN 常见 10809）
+github:
+  token: ""         # 可选：填 GitHub token 可把限流从 60 次/小时 提到 5000 次/小时
